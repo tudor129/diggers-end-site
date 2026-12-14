@@ -1,6 +1,6 @@
 # Digger's End
 
-Presentation page for **Digger's End**, a mining and collecting game by Tudor Pirsan (Windows, Late 2027).
+Presentation page for **Digger's End**, a mining and collecting game by Pustnic Games (Windows, Late 2027).
 
 Live: https://tudor129.github.io/diggers-end-site/
 
