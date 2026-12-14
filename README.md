@@ -23,5 +23,4 @@ Fork this repo (or copy the files into a new one), then in **Settings → Pages*
 
 ## To swap later
 
-- Steam store link: search `SWAP` in `index.html`
 - Background: kept simple for now

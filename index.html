@@ -74,11 +74,20 @@ main{position:relative;z-index:2}
 .tags li{background:var(--pan2);color:var(--glow);font-size:14px;padding:4px 10px;border:1px solid var(--line)}
 .side .btn{margin-top:auto}
 
-.wish{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:18px;padding:18px 22px;background:linear-gradient(90deg,rgba(54,30,66,.95),rgba(22,15,27,.95))}
-.wish h2{font-size:clamp(26px,3vw,34px)}
-.wish p{margin:2px 0 0;color:var(--mut);font-size:15px}
-#wishlist{margin-top:18px;margin-bottom:56px}
-.closing{margin-top:0}
+/* add to wishlist: pickaxe dig */
+#wishbtn{position:relative;overflow:visible;width:100%}
+#wishbtn .lbl{position:relative;z-index:1}
+#wishbtn.shake{animation:wshake .14s}
+@keyframes wshake{30%{transform:translate(-2px,2px)}60%{transform:translate(2px,-1px)}}
+.cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#14200a;stroke-width:2.2;stroke-linejoin:bevel}
+.cracks path{vector-effect:non-scaling-stroke}
+.cracks g{opacity:0;transition:opacity .08s}
+#wishbtn[data-hit="1"] .c1,#wishbtn[data-hit="2"] .c1,#wishbtn[data-hit="2"] .c2,#wishbtn[data-hit="3"] g{opacity:1}
+#wishbtn.done{background:#c6f06a;box-shadow:inset 4px 4px 0 rgba(255,255,255,.35),inset -4px -4px 0 rgba(0,0,0,.25),0 0 26px rgba(163,209,63,.55)}
+.pk{position:absolute;width:76px;height:76px;right:-27px;top:-70px;z-index:2;pointer-events:none;opacity:0;transform-origin:84% 86%;background:no-repeat center/contain}
+#wishbtn.digging .pk{opacity:1;animation:swing .42s cubic-bezier(.6,0,.9,.6) 3}
+@keyframes swing{0%{transform:rotate(30deg)}70%{transform:rotate(-35deg)}78%{transform:rotate(-30deg)}100%{transform:rotate(30deg)}}
+.wishnote{min-height:1.4em;margin:-4px 0 0;font-size:14px;color:var(--acc);text-align:center}
 /* GIF slot (empty placeholder) */
 .gifslot{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;color:var(--mut);background:repeating-linear-gradient(135deg,#140d18 0 14px,#181020 14px 28px);border:2px dashed var(--line)}
 .gifslot b{font:800 clamp(22px,3vw,34px)/1 "Alegreya SC",serif;color:var(--glow)}
@@ -171,7 +180,7 @@ footer{position:relative;z-index:2;background:#050306;color:var(--mut);font-size
 <body>
 <header>
   <a class="brand" href="#store">Digger's End</a>
-  <nav aria-label="Sections"><a href="#media">Media</a><a href="#about">About</a><a href="#details">Details</a><a href="#wishlist">Wishlist</a></nav>
+  <nav aria-label="Sections"><a href="#media">Media</a><a href="#about">About</a><a href="#details">Details</a></nav>
   <button class="snd" id="snd" aria-pressed="false">Sound off</button>
 </header>
 
@@ -193,16 +202,11 @@ footer{position:relative;z-index:2;background:#050306;color:var(--mut);font-size
           <p class="short">You're a loot-obsessed goblin with a passion for collecting everything buried deep in the Digger's End mine. Dig, find treasure and haul it all home in your trusty mine cart to fill your impressive shelves. Don't forget to pray to your goblin gods that this mine won't be your end too.</p>
           <dl class="facts"><dt>Release date</dt><dd>Late 2027</dd><dt>Developer</dt><dd>Pustnic Games</dd></dl>
           <ul class="tags" aria-label="Store tags"><li>Collectathon</li><li>Organizing</li><li>Exploration</li><li>Mining</li><li>Voxel</li></ul>
-          <a class="btn" href="#wishlist">Add to wishlist</a>
+          <button class="btn" id="wishbtn" type="button"><span class="lbl">Add to wishlist</span><svg class="cracks" viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><g class="c1"><path d="M168 0 L164 12 L171 19 L161 30"/></g><g class="c2"><path d="M164 12 L150 15 L142 24"/><path d="M171 19 L185 24 L191 36"/></g><g class="c3"><path d="M161 30 L156 46"/><path d="M142 24 L128 21 L118 30"/><path d="M185 24 L197 17"/></g></svg><span class="pk" aria-hidden="true"></span></button><p class="wishnote" id="wishnote" aria-live="polite"></p>
         </div>
       </aside>
     </div>
 
-    <div class="wish panel">
-      <div><h2>Wishlist Digger's End</h2><p>Coming to Windows (PC), Late 2027</p></div>
-      <!-- SWAP: real Steam store URL -->
-      <a class="btn" href="https://store.steampowered.com/" id="wish1">Wishlist on Steam</a>
-    </div>
 
     <div class="body">
       <article class="about panel" id="about">
@@ -246,15 +250,8 @@ footer{position:relative;z-index:2;background:#050306;color:var(--mut);font-size
     </div>
   </div>
 
-  <section class="wrap" id="wishlist">
-    <div class="wish panel closing">
-      <div><h2>Wishlist Digger's End</h2><p>Digger's End · Windows (PC) · Late 2027</p></div>
-      <!-- SWAP: real Steam store URL -->
-      <a class="btn" href="https://store.steampowered.com/" id="wish2">Wishlist on Steam</a>
-    </div>
-  </section>
 </main>
-<footer><span>Digger's End, a game by Pustnic Games</span><span>Wishlist link goes live with the Steam page</span></footer>
+<footer><span>Digger's End, a game by Pustnic Games</span><span>Windows (PC) · Late 2027</span></footer>
 
 <script>
 {
@@ -288,6 +285,17 @@ $('#snd').onclick=()=>snd.toggle();
 
 /* ---------- chips on click ---------- */
 addEventListener('pointerdown',e=>{if(RM)return;for(let i=0;i<6;i++){const s=document.createElement('span');s.className='chip';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.background=['#6b5a72','#d7a2ff','#a3d13f','#4a3c50'][i%4];s.style.setProperty('--x',(Math.random()*60-30)+'px');s.style.setProperty('--y',(Math.random()*-50-5)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),650)}});
+
+/* ---------- add to wishlist: dig into the button ---------- */
+{const b=$('#wishbtn'),pk=b.querySelector('.pk'),lbl=b.querySelector('.lbl'),note=$('#wishnote');let busy=false;
+ pk.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(pick('#c9ccd1'))}")`;
+ const debris=()=>{const r=b.getBoundingClientRect(),x=r.right-50,y=r.top+4;for(let i=0;i<12;i++){const s=document.createElement('span');s.className='chip';s.style.left=x+'px';s.style.top=y+'px';s.style.background=['#a3d13f','#6f9a24','#14200a','#d7a2ff'][i%4];s.style.setProperty('--x',(Math.random()*90-45)+'px');s.style.setProperty('--y',(Math.random()*-60-10)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),650)}};
+ const hit=n=>{b.dataset.hit=n;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');if(!RM)debris();n<3?snd.tink():snd.brk()};
+ b.onclick=()=>{if(busy)return;busy=true;note.textContent='';
+  if(RM){hit(3);finish();return}
+  b.classList.add('digging');[0,1,2].forEach(i=>setTimeout(()=>hit(i+1),300+i*420));setTimeout(finish,1300)};
+ function finish(){b.classList.remove('digging');b.classList.add('done');lbl.textContent='Dug in!';note.textContent='Steam page coming soon.';snd.coin();
+  setTimeout(()=>{b.classList.remove('done');b.dataset.hit=0;lbl.textContent='Add to wishlist';busy=false},2600)}}
 
 /* ---------- media viewer ---------- */
 /* Screenshots for the top gallery. Add / remove / reorder here. */
