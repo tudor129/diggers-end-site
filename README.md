@@ -2,7 +2,7 @@
 
 Presentation page for **Digger's End**, a mining and collecting game by Tudor Pirsan (Windows, Late 2027).
 
-Live: https://feedoria.github.io/diggers-end/
+Live: https://tudor129.github.io/diggers-end-site/
 
 It's a store-style page: screenshot gallery, About text with GIF slots and a game details sidebar.
 
