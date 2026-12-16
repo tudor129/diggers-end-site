@@ -46,7 +46,8 @@ main{position:relative;z-index:2}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,3vw)}
 .panel{background:var(--pan);border:1px solid var(--line)}
 .lead{padding-top:96px}
-.lead h1{font-size:clamp(40px,6vw,68px)}
+.lead h1{font-size:clamp(40px,6vw,68px);margin:4px 0 2px}
+.lead h1 .logo{height:clamp(46px,7.4vw,92px);width:auto;max-width:100%;filter:drop-shadow(0 3px 0 rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(215,162,255,.28))}
 .crumb{color:var(--mut);font-size:15px;margin:0 0 6px}
 .top{align-items:start;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:18px;margin-top:18px}
 .viewer{padding:12px}
@@ -188,7 +189,7 @@ footer{position:relative;z-index:2;background:#050306;color:var(--mut);font-size
 <main id="store">
   <div class="wrap lead">
     <p class="crumb">Collectathon · Mining · Voxel</p>
-    <h1>Digger's End</h1>
+    <h1><img class="logo" src="logo.png" alt="Digger's End" width="1200" height="177"></h1>
     <div class="top" id="media">
       <div class="viewer panel">
         <div class="stage" id="stage"></div>

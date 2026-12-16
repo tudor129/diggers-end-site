@@ -9,7 +9,8 @@ It's a store-style page: screenshot gallery, About text with GIF slots and a gam
 ## Files
 
 - `index.html` – the whole site (HTML, CSS and JS in one file, no build step)
-- `keyart.jpg`, `keyart-sm.jpg` – key art / logo
+- `keyart.jpg`, `keyart-sm.jpg` – key art
+- `logo.png` – DIGGER'S END logo cut out of the key art (transparent)
 - `media/shots/` – in-game screenshots for the gallery
 - `media/` – GIFs for the About section (see `media/README.md`)
 
