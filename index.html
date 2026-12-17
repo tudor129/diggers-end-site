@@ -32,8 +32,6 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
 header nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
 header nav a{color:var(--mut);text-decoration:none;padding:10px 12px;white-space:nowrap;font-weight:600}
 header nav a:hover{color:var(--ink)}
-.snd{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;color:var(--mut);white-space:nowrap}
-.snd[aria-pressed=true]{color:var(--ink);border-color:var(--glow)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 22px;border:0;background:var(--acc);color:var(--acci);font-weight:700;font-size:17px;text-decoration:none;box-shadow:inset 4px 4px 0 rgba(255,255,255,.3),inset -4px -4px 0 rgba(0,0,0,.28);transition:transform .12s}
 .btn:active{transform:translateY(2px)}
@@ -182,7 +180,6 @@ footer{position:relative;z-index:2;background:#050306;color:var(--mut);font-size
 <header>
   <a class="brand" href="#store">Digger's End</a>
   <nav aria-label="Sections"><a href="#media">Media</a><a href="#about">About</a><a href="#details">Details</a></nav>
-  <button class="snd" id="snd" aria-pressed="false">Sound off</button>
 </header>
 
 
@@ -269,23 +266,6 @@ const pick=(h,g)=>`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32
 const curU=(h,g)=>`url("data:image/svg+xml,${encodeURIComponent(pick(h,g))}") 3 15, auto`;
 root.style.cursor=curU('#c9ccd1');root.style.setProperty('--cur2',curU('#e7d4ff',1));
 
-/* ---------- sound ---------- */
-const snd={on:false,c:null,
-  init(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;const c=this.c=new C();
-    this.out=c.createGain();this.out.gain.value=.8;this.out.connect(c.destination);
-    const dl=c.createDelay(1);dl.delayTime.value=.29;const fb=c.createGain();fb.gain.value=.4;dl.connect(fb);fb.connect(dl);dl.connect(this.out);this.fx=dl;
-    const n=c.sampleRate*4,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}
-    const s=c.createBufferSource();s.buffer=b;s.loop=true;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=170;const g=c.createGain();g.gain.value=.55;s.connect(lp);lp.connect(g);g.connect(this.out);s.start();
-    setInterval(()=>{if(this.on&&Math.random()<.45)this.drip()},1400);return true},
-  toggle(){if(!this.c&&!this.init())return;this.on=!this.on;this.on?this.c.resume():this.c.suspend();const b=$('#snd');b.setAttribute('aria-pressed',this.on);b.textContent=this.on?'Sound on':'Sound off'},
-  blip(f0,f1,dur,type,vol,fx){if(!this.on)return;const c=this.c,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(this.out);if(fx)g.connect(this.fx);o.start(t);o.stop(t+dur+.03)},
-  drip(){this.blip(1300+Math.random()*700,360,.14,'sine',.1,1)},
-  tink(){this.blip(2300,1500,.08,'triangle',.11,1);this.blip(260,110,.07,'square',.04)},
-  brk(){this.blip(420,60,.22,'sawtooth',.07,1)},
-  coin(){this.blip(1320,1320,.1,'square',.04);setTimeout(()=>this.blip(1760,1760,.18,'square',.04),80)},
-  clunk(){this.blip(150,45,.3,'square',.1,1)}
-};
-$('#snd').onclick=()=>snd.toggle();
 
 /* ---------- chips on click ---------- */
 addEventListener('pointerdown',e=>{if(RM)return;for(let i=0;i<6;i++){const s=document.createElement('span');s.className='chip';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.background=['#6b5a72','#d7a2ff','#a3d13f','#4a3c50'][i%4];s.style.setProperty('--x',(Math.random()*60-30)+'px');s.style.setProperty('--y',(Math.random()*-50-5)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),650)}});
@@ -294,11 +274,11 @@ addEventListener('pointerdown',e=>{if(RM)return;for(let i=0;i<6;i++){const s=doc
 {const b=$('#wishbtn'),pk=b.querySelector('.pk'),lbl=b.querySelector('.lbl'),note=$('#wishnote');let busy=false;
  pk.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(pick('#c9ccd1'))}")`;
  const debris=()=>{const r=b.getBoundingClientRect(),x=r.right-50,y=r.top+4;for(let i=0;i<12;i++){const s=document.createElement('span');s.className='chip';s.style.left=x+'px';s.style.top=y+'px';s.style.background=['#a3d13f','#6f9a24','#14200a','#d7a2ff'][i%4];s.style.setProperty('--x',(Math.random()*90-45)+'px');s.style.setProperty('--y',(Math.random()*-60-10)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),650)}};
- const hit=n=>{b.dataset.hit=n;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');if(!RM)debris();n<3?snd.tink():snd.brk()};
+ const hit=n=>{b.dataset.hit=n;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');if(!RM)debris()};
  b.onclick=()=>{if(busy)return;busy=true;note.textContent='';
   if(RM){hit(3);finish();return}
   b.classList.add('digging');[0,1,2].forEach(i=>setTimeout(()=>hit(i+1),300+i*420));setTimeout(finish,1300)};
- function finish(){b.classList.remove('digging');b.classList.add('done');lbl.textContent='Dug in!';note.textContent='Steam page coming soon.';snd.coin();
+ function finish(){b.classList.remove('digging');b.classList.add('done');lbl.textContent='Dug in!';note.textContent='Steam page coming soon.';
   setTimeout(()=>{b.classList.remove('done');b.dataset.hit=0;lbl.textContent='Add to wishlist';busy=false},2600)}}
 
 /* ---------- media viewer ---------- */
