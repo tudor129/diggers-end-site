@@ -92,7 +92,7 @@ main{position:relative;z-index:2}
 .gifslot b{font:800 clamp(22px,3vw,34px)/1 "Alegreya SC",serif;color:var(--glow)}
 .gifslot span{font-size:14px}
 .gifbox{position:relative;aspect-ratio:16/9;margin:8px 0 34px;border:1px solid var(--line);overflow:hidden}
-.gifbox img{width:100%;height:100%;object-fit:cover}
+.gifbox img,.gifbox video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 
 .body{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
 .about{padding:clamp(20px,3vw,40px)}
@@ -211,21 +211,21 @@ footer{position:relative;z-index:2;background:#050306;color:var(--mut);font-size
         <h2>About This Game</h2>
         <p>Dig, find treasure, bring it home. That's everyday life for a loot goblin obsessed with earthly possessions. You've got a shelf for everything: bottles, crystals, artefacts. Thousands of them, and every single one belongs to you. Isn't it great?</p>
         <figure class="gifbox" aria-label="Filling the shelves">
-          <img src="media/gif-shelves-v2.gif" alt="Gameplay: placing collected items on the shelves" loading="lazy" width="426" height="240">
+          <video class="clip" autoplay muted loop playsinline preload="auto" poster="media/shelves-v2-poster.jpg" data-gif="media/gif-shelves-v2.gif" aria-label="Gameplay: placing collected items on the shelves" width="852" height="480"><source src="media/shelves-v2.mp4" type="video/mp4"></video>
         </figure>
 
         <p>But wait! To explore everything the Digger's End mine has to offer, you'll need to dig faster and deeper, so sell your ores and upgrade your tools. Can you believe it's that simple?</p>
         <figure class="gifbox" aria-label="Selling junk and upgrading">
-          <img src="media/gif-ore-tools.gif" alt="Gameplay: mining ore and upgrading tools" loading="lazy" width="426" height="240">
+          <video class="clip" autoplay muted loop playsinline preload="auto" poster="media/ore-tools-poster.jpg" data-gif="media/gif-ore-tools.gif" aria-label="Gameplay: mining ore and upgrading tools" width="852" height="480"><source src="media/ore-tools.mp4" type="video/mp4"></video>
         </figure>
 
         <p>You won't be alone down there. Your faithful mine cart will keep you company on the long rides through the mine's web of caves and tunnels. You might need to pull a lever or two and dodge a spike trap, but don't sweat it. You're a smart goblin, ain't ya?</p>
         <figure class="gifbox" aria-label="Riding the mine cart">
-          <img src="media/gif-cart.gif" alt="Gameplay: riding the mine cart through the tunnels" loading="lazy" width="426" height="240">
+          <video class="clip" autoplay muted loop playsinline preload="auto" poster="media/cart-poster.jpg" data-gif="media/gif-cart.gif" aria-label="Gameplay: riding the mine cart through the tunnels" width="852" height="480"><source src="media/cart.mp4" type="video/mp4"></video>
         </figure>
         <p>Oh, and loneliness isn't the only thing the mine cart keeps away, just so you know.</p>
         <figure class="gifbox" aria-label="A spider jumps out">
-          <img src="media/gif-spider.gif" alt="Gameplay: a spider jumps out of the dark" loading="lazy" width="426" height="240">
+          <video class="clip" autoplay muted loop playsinline preload="auto" poster="media/spider-poster.jpg" data-gif="media/gif-spider.gif" aria-label="Gameplay: a spider jumps out of the dark" width="852" height="480"><source src="media/spider.mp4" type="video/mp4"></video>
         </figure>
       </article>
 
@@ -280,6 +280,10 @@ addEventListener('pointerdown',e=>{if(RM)return;for(let i=0;i<6;i++){const s=doc
   b.classList.add('digging');[0,1,2].forEach(i=>setTimeout(()=>hit(i+1),300+i*420));setTimeout(finish,1300)};
  function finish(){b.classList.remove('digging');b.classList.add('done');lbl.textContent='Dug in!';note.textContent='Steam page coming soon.';
   setTimeout(()=>{b.classList.remove('done');b.dataset.hit=0;lbl.textContent='Add to wishlist';busy=false},2600)}}
+
+/* ---------- gameplay clips: if a phone blocks autoplay (e.g. low power mode), fall back to the GIF ---------- */
+document.querySelectorAll('video.clip').forEach(v=>{const toGif=()=>{if(!v.isConnected)return;const i=new Image();i.src=v.dataset.gif;i.alt=v.getAttribute('aria-label');v.replaceWith(i)};
+  const p=v.play();if(p&&p.catch)p.catch(toGif);v.addEventListener('error',toGif,true)});
 
 /* ---------- media viewer ---------- */
 /* Screenshots for the top gallery. Add / remove / reorder here. */
